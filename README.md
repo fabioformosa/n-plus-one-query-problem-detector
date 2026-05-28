@@ -52,6 +52,7 @@ This library provides utilities to detect and assert the presence of the N+1 que
 
    ```properties
    n-plus-one-query-detector.scan.enabled=true
+   n-plus-one-query-detector.scan.report.output=stdout
    ```
 
    Use **explicit assertion mode** when you want to control regressions on the n+1 query problem, making fail your integration tests when they don't pass assertions about the expected number of performed queries. The JUnit extension starts and stops monitoring around the test method automatically:
