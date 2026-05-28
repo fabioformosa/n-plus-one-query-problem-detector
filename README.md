@@ -32,7 +32,7 @@ This library provides utilities to detect and assert the presence of the N+1 que
 ## Get Started
 
 1. **Add the library to your project**
-   - When available on Maven Central, add the following dependency to your `pom.xml`:
+   - Add the following dependency to your `pom.xml`:
      ```xml
      <dependency>
        <groupId>it.fabioformosa</groupId>
