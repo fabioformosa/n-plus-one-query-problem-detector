@@ -2,7 +2,7 @@ name: GitHub CI Pipeline
 
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, 'dev-rover/**']
   pull_request:
     branches: [main, master]
 
