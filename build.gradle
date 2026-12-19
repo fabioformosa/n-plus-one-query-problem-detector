@@ -10,7 +10,7 @@ plugins {
 group = 'it.fabioformosa'
 version = file('VERSION').text.trim()
 
-ext.springBootVersion = findProperty('springBootVersion') ?: '4.0.6'
+ext.springBootVersion = findProperty('springBootVersion') ?: '4.2.1'
 
 java {
 	toolchain {
@@ -63,6 +63,7 @@ dependencies {
 	testImplementation 'org.testcontainers:postgresql:1.21.3'
 	testImplementation 'org.liquibase:liquibase-core'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	testRuntimeOnly 'org.postgresql:postgresql'
 	mockitoAgent platform("org.springframework.boot:spring-boot-dependencies:${springBootVersion}")
 	mockitoAgent('org.mockito:mockito-core') {
 		transitive = false
