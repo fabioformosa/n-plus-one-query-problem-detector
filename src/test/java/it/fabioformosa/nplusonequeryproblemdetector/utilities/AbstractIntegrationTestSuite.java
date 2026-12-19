@@ -5,7 +5,7 @@ import org.springframework.boot.test.util.TestPropertyValues;
 import org.springframework.context.ApplicationContextInitializer;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.test.context.ContextConfiguration;
-import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
 
 import java.util.Arrays;
@@ -37,7 +37,7 @@ public abstract class AbstractIntegrationTestSuite {
 
         private static void getOrRunAPostgresqlContainer() {
             if (postgresqlContainer == null) {
-                postgresqlContainer = (PostgreSQLContainer) new PostgreSQLContainer(DockerImageName.parse(POSTGRESQL_DOCKER_IMAGE))
+                postgresqlContainer = new PostgreSQLContainer(DockerImageName.parse(POSTGRESQL_DOCKER_IMAGE))
                         .withInitScript("db/postgres-init.sql");
                 postgresqlContainer.start();
             }

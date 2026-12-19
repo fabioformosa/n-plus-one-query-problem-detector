@@ -58,11 +58,12 @@ dependencies {
 	testImplementation 'org.junit.platform:junit-platform-testkit'
 	testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 	testImplementation 'org.springframework.boot:spring-boot-starter-web'
-	testImplementation 'org.testcontainers:junit-jupiter:1.21.3'
+	testImplementation 'org.testcontainers:testcontainers-junit-jupiter'
 	testImplementation 'com.h2database:h2'
-	testImplementation 'org.testcontainers:postgresql:1.21.3'
+	testImplementation 'org.testcontainers:testcontainers-postgresql'
 	testImplementation 'org.liquibase:liquibase-core'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	testRuntimeOnly 'org.postgresql:postgresql'
 	mockitoAgent platform("org.springframework.boot:spring-boot-dependencies:${springBootVersion}")
 	mockitoAgent('org.mockito:mockito-core') {
 		transitive = false
