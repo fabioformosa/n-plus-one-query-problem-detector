@@ -18,13 +18,13 @@ import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.env.Environment;
-import org.springframework.core.env.Profiles;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 
 import javax.sql.DataSource;
 import java.sql.SQLException;
+import java.util.Arrays;
 
 class NPlusOneQueryProblemAssertionsInternalTest extends AbstractIntegrationTestSuite {
 
@@ -51,7 +51,8 @@ class NPlusOneQueryProblemAssertionsInternalTest extends AbstractIntegrationTest
 
     @Test
     void connectsToPostgresqlOnlyWhenItsProfileIsActive() throws SQLException {
-        String expectedDatabase = environment.acceptsProfiles(Profiles.of("postgresql")) ? "PostgreSQL" : "H2";
+        boolean postgresqlActive = Arrays.asList(environment.getActiveProfiles()).contains("postgresql");
+        String expectedDatabase = postgresqlActive ? "PostgreSQL" : "H2";
 
         try (var connection = dataSource.getConnection()) {
             Assertions.assertThat(connection.getMetaData().getDatabaseProductName()).isEqualTo(expectedDatabase);
