@@ -58,9 +58,9 @@ dependencies {
 	testImplementation 'org.junit.platform:junit-platform-testkit'
 	testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 	testImplementation 'org.springframework.boot:spring-boot-starter-web'
-	testImplementation 'org.testcontainers:junit-jupiter:1.21.3'
+	testImplementation 'org.testcontainers:testcontainers-junit-jupiter'
 	testImplementation 'com.h2database:h2'
-	testImplementation 'org.testcontainers:postgresql:1.21.3'
+	testImplementation 'org.testcontainers:testcontainers-postgresql'
 	testImplementation 'org.liquibase:liquibase-core'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 	testRuntimeOnly 'org.postgresql:postgresql'
@@ -73,6 +73,11 @@ dependencies {
 if (springBootVersion.toString().startsWith('4.')) {
 	dependencies {
 		testImplementation 'org.springframework.boot:spring-boot-liquibase'
+	}
+} else if (springBootVersion.toString().startsWith('3.')) {
+	dependencies {
+		// Boot 3 manages Testcontainers 1.x; use one 2.x BOM for the renamed test modules and core.
+		testImplementation platform('org.testcontainers:testcontainers-bom:2.0.5')
 	}
 }
 
